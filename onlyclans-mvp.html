@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlyClans – Campus Marketplace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --dark: #0f0f0f;
+  --green: #4eca8b;
+  --green-dark: #1a7a4a;
+  --blue: #3a6bc4;
+  --purple: #8b5cf6;
+  --amber: #f59e0b;
+  --red: #f43f5e;
+  --muted: #888;
+  --border: #e8e5df;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245,243,238,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin-right: 32px;
+}
+
+.nav-logo .logo-icon {
+  width: 34px; height: 34px;
+  background: var(--dark);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.nav-logo span { color: var(--green); }
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-tab {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  border: none;
+  background: none;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-tab:hover { background: #eee; color: var(--dark); }
+.nav-tab.active { background: var(--dark); color: #f5f3ee; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.btn {
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.btn-primary { background: var(--green); color: #0f2218; }
+.btn-primary:hover { background: #3ab87a; }
+.btn-dark { background: var(--dark); color: #f5f3ee; }
+.btn-dark:hover { background: #222; }
+.btn-outline { background: transparent; color: var(--dark); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--dark); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #f5f3ee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── AUTH ── */
+.auth-wrap {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow);
+}
+
+.auth-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.auth-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.15s;
+  margin-bottom: 16px;
+}
+
+.form-input:focus { border-color: var(--green); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.ad-banner {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ad-banner .ad-label {
+  font-size: 9px;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  margin-left: auto;
+}
+
+/* ── HOME ── */
+.home-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+.hero {
+  background: var(--dark);
+  border-radius: 20px;
+  padding: 40px 48px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(78,202,139,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-text h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: #f5f3ee;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-text h1 span { color: var(--green); }
+.hero-text p { font-size: 15px; color: #888; max-width: 360px; line-height: 1.6; }
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green);
+}
+.stat-label { font-size: 11px; color: #666; margin-top: 2px; }
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.search-input-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--card);
+  outline: none;
+}
+
+.search-input-wrap input:focus { border-color: var(--green); }
+
+.filter-select {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--card);
+  outline: none;
+  cursor: pointer;
+}
+
+/* CATEGORY PILLS */
+.cats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.cat-pill {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  transition: all 0.15s;
+}
+
+.cat-pill:hover { border-color: var(--dark); }
+.cat-pill.active { background: var(--dark); color: #f5f3ee; border-color: var(--dark); }
+
+/* LISTINGS GRID */
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.listing-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  border-color: var(--green);
+}
+
+.listing-img {
+  height: 180px;
+  background: #f0ede8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+}
+
+.listing-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--dark);
+  color: #f5f3ee;
+}
+
+.listing-badge.rent { background: var(--blue); }
+.listing-badge.service { background: var(--purple); }
+
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s;
+}
+
+.wishlist-btn:hover { transform: scale(1.1); }
+
+.listing-body { padding: 14px; }
+
+.listing-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.listing-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.listing-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.listing-cond {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.listing-seller {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star { color: var(--amber); }
+
+.delivery-icons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.delivery-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ── LISTING DETAIL MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--card);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+}
+
+.modal-img {
+  height: 240px;
+  background: #f0ede8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-body { padding: 24px; }
+
+.modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.modal-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 16px;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.modal-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: #555;
+}
+
+.seller-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.seller-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #f5f3ee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.seller-name { font-weight: 600; font-size: 14px; }
+.seller-rating { font-size: 12px; color: var(--muted); }
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions .btn { flex: 1; padding: 12px; font-size: 14px; }
+
+/* CHAT PANEL */
+.chat-panel {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: none;
+}
+
+.chat-panel.open { display: block; }
+
+.chat-messages {
+  height: 200px;
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.chat-msg.them {
+  background: var(--card);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg.me {
+  background: var(--dark);
+  color: #f5f3ee;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  background: var(--bg);
+}
+
+.chat-input-row input:focus { border-color: var(--green); }
+
+/* ── SELL PAGE ── */
+.sell-wrap { max-width: 720px; margin: 0 auto; padding: 32px 24px; }
+
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.page-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+.sell-modes {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sell-mode-card {
+  flex: 1;
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.sell-mode-card:hover { border-color: var(--dark); }
+.sell-mode-card.active { border-color: var(--green); background: #f0faf5; }
+.sell-mode-icon { font-size: 32px; margin-bottom: 8px; }
+.sell-mode-title { font-weight: 600; font-size: 14px; }
+.sell-mode-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.form-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.form-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.form-row { display: flex; gap: 16px; }
+.form-row .form-group { flex: 1; }
+.form-group { margin-bottom: 16px; }
+
+.form-select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  outline: none;
+}
+
+.form-select:focus { border-color: var(--green); }
+
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-textarea:focus { border-color: var(--green); }
+
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.upload-zone:hover { border-color: var(--green); background: #f0faf5; }
+.upload-icon { font-size: 40px; margin-bottom: 12px; }
+.upload-text { font-size: 14px; color: var(--muted); }
+.upload-text strong { color: var(--dark); }
+
+.delivery-options {
+  display: flex;
+  gap: 12px;
+}
+
+.delivery-opt {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.delivery-opt:hover { border-color: var(--dark); }
+.delivery-opt.active { border-color: var(--green); background: #f0faf5; }
+.delivery-opt-icon { font-size: 24px; margin-bottom: 6px; }
+.delivery-opt-title { font-weight: 600; font-size: 13px; }
+.delivery-opt-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* AI PREVIEW */
+.ai-items-preview {
+  display: none;
+}
+
+.ai-items-preview.visible {
+  display: block;
+}
+
+.ai-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.ai-item-emoji { font-size: 40px; flex-shrink: 0; }
+
+.ai-badge {
+  font-size: 10px;
+  background: #f5f0ff;
+  color: var(--purple);
+  border: 1px solid #d8b4fe;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+/* ── PROFILE ── */
+.profile-wrap { max-width: 800px; margin: 0 auto; padding: 32px 24px; }
+
+.profile-header {
+  background: var(--dark);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.profile-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #0f2218;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #f5f3ee;
+  letter-spacing: -0.5px;
+}
+
+.profile-email { font-size: 13px; color: #666; margin-top: 4px; }
+
+.profile-badges {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.profile-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.badge-verified { background: rgba(78,202,139,0.2); color: var(--green); }
+.badge-rating { background: rgba(245,158,11,0.2); color: var(--amber); }
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.profile-stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.profile-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.profile-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* NOTIF SETTINGS */
+.notif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.toggle {
+  position: relative;
+  width: 44px; height: 24px;
+}
+
+.toggle input { display: none; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #ddd;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.toggle input:checked + .toggle-slider { background: var(--green); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--dark);
+  color: #f5f3ee;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .hero { flex-direction: column; padding: 24px; }
+  .hero-stats { gap: 20px; }
+  nav { padding: 0 16px; }
+  .nav-tabs { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">🛍️</div>
+    Only<span>Clans</span>
+  </a>
+  <div class="nav-tabs" id="navTabs" style="display:none;">
+    <button class="nav-tab active" onclick="showPage('home'); setActiveTab(this)">Browse</button>
+    <button class="nav-tab" onclick="showPage('sell'); setActiveTab(this)">Sell / List</button>
+    <button class="nav-tab" onclick="showPage('profile'); setActiveTab(this)">Profile</button>
+  </div>
+  <div class="nav-right">
+    <div id="navAuth">
+      <button class="btn btn-outline btn-sm" onclick="showPage('login')">Log in</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('signup')" style="margin-left:8px;">Sign up</button>
+    </div>
+    <div id="navUser" style="display:none;">
+      <div class="avatar" onclick="showPage('profile'); setActiveTabById('tab-profile')">AR</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── LOGIN PAGE ── -->
+<div id="page-login" class="page active">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-title">Welcome back 👋</div>
+      <div class="auth-sub">Log in to your campus marketplace</div>
+
+      <div class="ad-banner">
+        🎓 <span>Upgrade your campus to <strong>OnlyClans Premium</strong> — no ads, priority support</span>
+        <span class="ad-label">AD</span>
+      </div>
+
+      <label class="form-label">College Email</label>
+      <input class="form-input" type="email" placeholder="you@college.edu" id="loginEmail">
+
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" placeholder="••••••••" id="loginPass">
+
+      <button class="btn btn-dark" style="width:100%;padding:13px;" onclick="doLogin()">Log in</button>
+
+      <div class="divider">or</div>
+
+      <div style="text-align:center;font-size:14px;color:var(--muted);">
+        Don't have an account? <a href="#" style="color:var(--dark);font-weight:600;" onclick="showPage('signup')">Sign up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SIGNUP PAGE ── -->
+<div id="page-signup" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-title">Join OnlyClans 🎓</div>
+      <div class="auth-sub">Your campus. Your marketplace.</div>
+
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" placeholder="Arjun Rao">
+
+      <label class="form-label">College Email</label>
+      <input class="form-input" type="email" placeholder="you@college.edu" id="signupEmail">
+      <div style="font-size:12px;color:var(--muted);margin-top:-10px;margin-bottom:16px;">Only college email addresses are accepted</div>
+
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" placeholder="Create a password">
+
+      <button class="btn btn-primary" style="width:100%;padding:13px;" onclick="doSignup()">Create Account</button>
+
+      <div class="divider">or</div>
+
+      <div style="text-align:center;font-size:14px;color:var(--muted);">
+        Already have an account? <a href="#" style="color:var(--dark);font-weight:600;" onclick="showPage('login')">Log in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOME PAGE ── -->
+<div id="page-home" class="page">
+  <div class="home-wrap">
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Your campus.<br><span>Buy. Sell. Rent.</span></h1>
+        <p>A closed marketplace exclusively for your college community — verified, trusted, and local.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">247</div><div class="stat-label">Listings</div></div>
+        <div class="stat"><div class="stat-num">1.2k</div><div class="stat-label">Students</div></div>
+        <div class="stat"><div class="stat-num">₹84k</div><div class="stat-label">Traded</div></div>
+      </div>
+    </div>
+
+    <!-- AD BANNER (free campus) -->
+    <div class="ad-banner" style="margin-bottom:20px;">
+      🎯 <span><strong>Campus Fest Merch</strong> now available at the student store — grab yours before it sells out!</span>
+      <span class="ad-label">AD</span>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <div class="search-icon">🔍</div>
+        <input type="text" placeholder="Search listings…" oninput="filterListings(this.value)">
+      </div>
+      <select class="filter-select" onchange="filterByType(this.value)">
+        <option value="all">All types</option>
+        <option value="sell">For Sale</option>
+        <option value="rent">For Rent</option>
+        <option value="service">Services</option>
+      </select>
+      <select class="filter-select">
+        <option>Sort: Newest</option>
+        <option>Price: Low→High</option>
+        <option>Price: High→Low</option>
+        <option>Rating</option>
+      </select>
+    </div>
+
+    <div class="cats">
+      <button class="cat-pill active" onclick="setCat(this, 'all')">All</button>
+      <button class="cat-pill" onclick="setCat(this, 'furniture')">🪑 Furniture</button>
+      <button class="cat-pill" onclick="setCat(this, 'books')">📚 Books</button>
+      <button class="cat-pill" onclick="setCat(this, 'electronics')">💻 Electronics</button>
+      <button class="cat-pill" onclick="setCat(this, 'clothes')">👕 Clothes</button>
+      <button class="cat-pill" onclick="setCat(this, 'tickets')">🎟️ Tickets</button>
+      <button class="cat-pill" onclick="setCat(this, 'services')">⚡ Services</button>
+      <button class="cat-pill" onclick="setCat(this, 'trinkets')">🪴 Trinkets</button>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid"></div>
+
+  </div>
+</div>
+
+<!-- ── SELL PAGE ── -->
+<div id="page-sell" class="page">
+  <div class="sell-wrap">
+    <div class="page-title">Create a Listing</div>
+    <div class="page-sub">What would you like to offer to your campus?</div>
+
+    <div class="sell-modes">
+      <div class="sell-mode-card active" onclick="setSellMode(this, 'manual')">
+        <div class="sell-mode-icon">✏️</div>
+        <div class="sell-mode-title">Manual Listing</div>
+        <div class="sell-mode-sub">Fill in details yourself</div>
+      </div>
+      <div class="sell-mode-card" onclick="setSellMode(this, 'ai')">
+        <div class="sell-mode-icon">🤖</div>
+        <div class="sell-mode-title">AI Bulk Listing</div>
+        <div class="sell-mode-sub">Upload a photo, we'll do the rest</div>
+      </div>
+      <div class="sell-mode-card" onclick="setSellMode(this, 'service')">
+        <div class="sell-mode-icon">⚡</div>
+        <div class="sell-mode-title">Offer a Service</div>
+        <div class="sell-mode-sub">Tutoring, cab pooling &amp; more</div>
+      </div>
+    </div>
+
+    <!-- MANUAL FORM -->
+    <div id="formManual">
+      <div class="form-section">
+        <div class="form-section-title">Item Details</div>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" type="text" placeholder="e.g. Canon EOS M50 Camera">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select">
+              <option>Electronics</option>
+              <option>Furniture</option>
+              <option>Books</option>
+              <option>Clothes</option>
+              <option>Tickets & Passes</option>
+              <option>Trinkets</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Listing Type</label>
+            <select class="form-select">
+              <option>For Sale</option>
+              <option>For Rent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" placeholder="Describe the item, its history, and any defects…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input class="form-input" type="number" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Condition</label>
+            <select class="form-select">
+              <option>Like New</option>
+              <option>Good</option>
+              <option>Fair</option>
+              <option>Poor</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Photos</div>
+        <div class="upload-zone" onclick="showToast('📸 Photo upload coming soon in production!')">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text"><strong>Click to upload</strong> or drag & drop<br>JPG, PNG up to 10MB</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;">💡 Include a photo of the bill/receipt if you have one for better trust</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Delivery Preference</div>
+        <div class="delivery-options">
+          <div class="delivery-opt active" onclick="setDelivery(this)">
+            <div class="delivery-opt-icon">🤝</div>
+            <div class="delivery-opt-title">Face to Face</div>
+            <div class="delivery-opt-sub">Meet at a campus location</div>
+          </div>
+          <div class="delivery-opt" onclick="setDelivery(this)">
+            <div class="delivery-opt-icon">📦</div>
+            <div class="delivery-opt-title">Locker Drop</div>
+            <div class="delivery-opt-sub">Drop at campus locker (+small fee)</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;" onclick="showToast('🎉 Listing published! Buyers will be notified.')">Publish Listing</button>
+    </div>
+
+    <!-- AI FORM -->
+    <div id="formAI" style="display:none;">
+      <div class="form-section">
+        <div class="form-section-title">🤖 AI Bulk Listing</div>
+        <div class="upload-zone" onclick="runAIDemo()" style="margin-bottom:16px;">
+          <div class="upload-icon">🤖</div>
+          <div class="upload-text"><strong>Upload a photo</strong> with multiple items<br>AI will detect & list each one automatically</div>
+        </div>
+        <div id="aiLoading" style="display:none;text-align:center;padding:20px;color:var(--muted);font-size:14px;">
+          ✨ Analysing image… detecting items…
+        </div>
+      </div>
+
+      <div class="ai-items-preview" id="aiItemsPreview">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">AI Detected 3 Items — Review & Edit</div>
+
+        <div class="ai-item">
+          <div class="ai-item-emoji">💻</div>
+          <div style="flex:1;">
+            <div class="ai-badge">AI Generated</div>
+            <input class="form-input" value="Dell Inspiron Laptop (15-inch)" style="margin-bottom:8px;">
+            <div class="form-row">
+              <input class="form-input" value="₹18,000" style="flex:1;">
+              <select class="form-select" style="flex:1;"><option>Good</option><option>Like New</option><option>Fair</option></select>
+            </div>
+            <textarea class="form-textarea" style="min-height:60px;">Dell Inspiron laptop in good working condition. Minor scratches on the lid. Battery life approx 3-4 hours.</textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-primary btn-sm" onclick="showToast('✅ Item listed!')">List Item</button>
+              <button class="btn btn-outline btn-sm" onclick="this.closest('.ai-item').remove()">Discard</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-item">
+          <div class="ai-item-emoji">🎒</div>
+          <div style="flex:1;">
+            <div class="ai-badge">AI Generated</div>
+            <input class="form-input" value="Wildcraft Backpack 45L" style="margin-bottom:8px;">
+            <div class="form-row">
+              <input class="form-input" value="₹800" style="flex:1;">
+              <select class="form-select" style="flex:1;"><option>Fair</option><option>Good</option><option>Like New</option></select>
+            </div>
+            <textarea class="form-textarea" style="min-height:60px;">Blue Wildcraft backpack with multiple compartments. Some wear on the straps but fully functional.</textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-primary btn-sm" onclick="showToast('✅ Item listed!')">List Item</button>
+              <button class="btn btn-outline btn-sm" onclick="this.closest('.ai-item').remove()">Discard</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-item">
+          <div class="ai-item-emoji">📚</div>
+          <div style="flex:1;">
+            <div class="ai-badge">AI Generated</div>
+            <input class="form-input" value="Engineering Mathematics Vol. 1 & 2" style="margin-bottom:8px;">
+            <div class="form-row">
+              <input class="form-input" value="₹350" style="flex:1;">
+              <select class="form-select" style="flex:1;"><option>Good</option><option>Fair</option><option>Like New</option></select>
+            </div>
+            <textarea class="form-textarea" style="min-height:60px;">Two volumes of Engineering Mathematics. Some highlighting in chapters 3-5 but otherwise clean.</textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-primary btn-sm" onclick="showToast('✅ Item listed!')">List Item</button>
+              <button class="btn btn-outline btn-sm" onclick="this.closest('.ai-item').remove()">Discard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE FORM -->
+    <div id="formService" style="display:none;">
+      <div class="form-section">
+        <div class="form-section-title">Service Details</div>
+        <div class="form-group">
+          <label class="form-label">Service Title</label>
+          <input class="form-input" type="text" placeholder="e.g. Python Programming Tutoring">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select">
+              <option>Tutoring</option>
+              <option>Case Comp Team</option>
+              <option>Cab Pooling</option>
+              <option>Outings / Events</option>
+              <option>Book Club</option>
+              <option>Other Request</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price / hour (₹)</label>
+            <input class="form-input" type="number" placeholder="200">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Duration (hrs)</label>
+            <input class="form-input" type="number" placeholder="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Max Participants</label>
+            <input class="form-input" type="number" placeholder="5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" placeholder="What do you offer? What's included?"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Available Slots</label>
+          <input class="form-input" type="text" placeholder="e.g. Mon/Wed 4-6PM, Sat mornings">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;" onclick="showToast('⚡ Service listed! Students can now book slots.')">List Service</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PROFILE PAGE ── -->
+<div id="page-profile" class="page">
+  <div class="profile-wrap">
+
+    <div class="profile-header">
+      <div class="profile-avatar">AR</div>
+      <div>
+        <div class="profile-name">Arjun Rao</div>
+        <div class="profile-email">arjun.rao@college.edu</div>
+        <div class="profile-badges">
+          <span class="profile-badge badge-verified">✓ Verified Student</span>
+          <span class="profile-badge badge-rating">⭐ 4.8 Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="profile-stat-card">
+        <div class="profile-stat-num">12</div>
+        <div class="profile-stat-label">Items Sold</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="profile-stat-num">3</div>
+        <div class="profile-stat-label">Active Listings</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="profile-stat-num">₹24k</div>
+        <div class="profile-stat-label">Total Traded</div>
+      </div>
+    </div>
+
+    <!-- WISHLIST CATEGORIES -->
+    <div class="form-section" style="margin-bottom:20px;">
+      <div class="section-header">
+        <div class="section-title">Wishlisted Categories</div>
+        <span style="font-size:12px;color:var(--muted);">Get notified on new listings</span>
+      </div>
+      <div class="cats" style="margin-bottom:0;">
+        <button class="cat-pill active">📚 Books</button>
+        <button class="cat-pill active">💻 Electronics</button>
+        <button class="cat-pill" onclick="this.classList.toggle('active');showToast('🔔 Wishlist updated!')">🪑 Furniture</button>
+        <button class="cat-pill" onclick="this.classList.toggle('active');showToast('🔔 Wishlist updated!')">👕 Clothes</button>
+        <button class="cat-pill" onclick="this.classList.toggle('active');showToast('🔔 Wishlist updated!')">⚡ Services</button>
+        <button class="cat-pill" onclick="this.classList.toggle('active');showToast('🔔 Wishlist updated!')">🎟️ Tickets</button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION PREFS -->
+    <div class="form-section" style="margin-bottom:20px;">
+      <div class="section-title" style="margin-bottom:16px;">Notification Preferences</div>
+      <div class="notif-row">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Push Notifications</div>
+          <div style="font-size:12px;color:var(--muted);">In-app alerts for new wishlist items</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label>
+      </div>
+      <div class="notif-row">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Email Notifications</div>
+          <div style="font-size:12px;color:var(--muted);">Daily digest of new listings</div>
+        </div>
+        <label class="toggle"><input type="checkbox"><div class="toggle-slider"></div></label>
+      </div>
+      <div class="notif-row">
+        <div>
+          <div style="font-weight:600;font-size:14px;">Chat Messages</div>
+          <div style="font-size:12px;color:var(--muted);">Notify when someone messages you</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label>
+      </div>
+    </div>
+
+    <button class="btn btn-outline" style="width:100%;" onclick="doLogout()">Log out</button>
+  </div>
+</div>
+
+<!-- LISTING DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img" id="modalImg">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-price" id="modalPrice"></div>
+        </div>
+        <div id="modalBadge"></div>
+      </div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="seller-row">
+        <div class="seller-avatar" id="sellerAvatar"></div>
+        <div>
+          <div class="seller-name" id="sellerName"></div>
+          <div class="seller-rating" id="sellerRating"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="showToast('👤 Profile coming soon!')">View Profile</button>
+      </div>
+      <div class="modal-actions" id="modalActions"></div>
+
+      <!-- CHAT PANEL -->
+      <div class="chat-panel" id="chatPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-weight:600;font-size:14px;">Chat with Seller</div>
+          <button class="btn btn-outline btn-sm" onclick="showToast('📞 Call request sent — awaiting consent')">📞 Request Call</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg them">Hi! Is this still available?</div>
+          <div class="chat-msg me">Yes it is! Open to reasonable offers.</div>
+          <div class="chat-msg them">Would you take ₹14,000 for it?</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" placeholder="Type a message…" id="chatInput" onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="btn btn-dark btn-sm" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const listings = [
+  { id:1, title:'Canon EOS M50 Camera', price:'₹18,500', type:'sell', cat:'electronics', emoji:'📷', cond:'Good', seller:'Priya S.', rating:'4.9', desc:'Canon EOS M50 mirrorless camera with 15-45mm kit lens. Purchased 2 years ago, used occasionally. No scratches on sensor or lens. Comes with original box and charger.', delivery:['F2F','Locker'], tags:['Electronics','Camera','Photography'] },
+  { id:2, title:'Engineering Mathematics (Sem 3 & 4)', price:'₹350', type:'sell', cat:'books', emoji:'📚', cond:'Good', seller:'Rahul M.', rating:'4.7', desc:'Two textbooks for Engineering Mathematics. Some highlighting in chapters 3-5 but otherwise clean. Very useful for exam prep.', delivery:['F2F'], tags:['Books','Maths','Engineering'] },
+  { id:3, title:'IKEA Study Chair', price:'₹2,200 / month', type:'rent', cat:'furniture', emoji:'🪑', cond:'Like New', seller:'Neha K.', rating:'4.8', desc:'Comfortable adjustable study chair from IKEA. Available for rent during summer break. Great lumbar support.', delivery:['F2F'], tags:['Furniture','Chair','Rent'] },
+  { id:4, title:'Python Tutoring', price:'₹300/hr', type:'service', cat:'services', emoji:'🐍', cond:'', seller:'Aditya P.', rating:'5.0', desc:'Expert Python tutoring for beginners to intermediate. Data structures, algorithms, ML basics. Flexible scheduling, online or in-person.', delivery:[], tags:['Service','Tutoring','Python','Tech'] },
+  { id:5, title:'Levi\'s 511 Jeans (32x30)', price:'₹700', type:'sell', cat:'clothes', emoji:'👖', cond:'Good', seller:'Simran L.', rating:'4.6', desc:'Levi\'s slim fit jeans in dark blue. Worn a handful of times. Perfect condition, no fading or tears.', delivery:['F2F','Locker'], tags:['Clothes','Jeans','Levi\'s'] },
+  { id:6, title:'Coldplay Concert Ticket', price:'₹4,500', type:'sell', cat:'tickets', emoji:'🎫', cond:'', seller:'Varun T.', rating:'4.5', desc:'Can\'t make it to the concert anymore. Selling my ticket for the Coldplay Music of the Spheres show. Original price ₹6,000.', delivery:['F2F'], tags:['Ticket','Concert','Coldplay'] },
+  { id:7, title:'Campus Cab Pool — Airport', price:'₹400/seat', type:'service', cat:'services', emoji:'🚕', cond:'', seller:'Ananya R.', rating:'4.9', desc:'Organizing a cab pool to the airport on Dec 22nd at 5AM. 2 seats available. Split cost fairly among all passengers.', delivery:[], tags:['Service','Cab Pool','Transport'] },
+  { id:8, title:'MacBook Air M1 (8GB/256GB)', price:'₹62,000', type:'sell', cat:'electronics', emoji:'💻', cond:'Like New', seller:'Karan B.', rating:'4.8', desc:'MacBook Air M1 in silver, purchased Jan 2023. Battery health 97%. No dents or scratches. Comes with original charger and box.', delivery:['F2F','Locker'], tags:['Electronics','MacBook','Laptop'] },
+];
+
+let currentCat = 'all';
+let currentType = 'all';
+let searchQ = '';
+
+// ── RENDER LISTINGS ──
+function renderListings() {
+  const grid = document.getElementById('listingsGrid');
+  const filtered = listings.filter(l => {
+    const matchCat = currentCat === 'all' || l.cat === currentCat;
+    const matchType = currentType === 'all' || l.type === currentType;
+    const matchQ = !searchQ || l.title.toLowerCase().includes(searchQ.toLowerCase());
+    return matchCat && matchType && matchQ;
+  });
+
+  grid.innerHTML = filtered.map(l => `
+    <div class="listing-card" onclick="openModal(${l.id})">
+      <div class="listing-img">
+        <span class="listing-badge ${l.type === 'rent' ? 'rent' : l.type === 'service' ? 'service' : ''}">${l.type === 'sell' ? 'For Sale' : l.type === 'rent' ? 'For Rent' : 'Service'}</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍';showToast('💛 Wishlist updated!')">🤍</button>
+        ${l.emoji}
+      </div>
+      <div class="listing-body">
+        <div class="listing-title">${l.title}</div>
+        <div class="listing-meta">
+          <div class="listing-price">${l.price}</div>
+          ${l.cond ? `<div class="listing-cond">${l.cond}</div>` : ''}
+        </div>
+        <div class="listing-seller">
+          <span class="star">⭐</span> ${l.rating} · ${l.seller}
+        </div>
+        ${l.delivery.length ? `<div class="delivery-icons">${l.delivery.map(d => `<span class="delivery-tag">${d === 'F2F' ? '🤝 F2F' : '📦 Locker'}</span>`).join('')}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);font-size:14px;">No listings found. Try adjusting your filters.</div>';
+  }
+}
+
+function setCat(el, cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentCat = cat;
+  renderListings();
+}
+
+function filterByType(val) { currentType = val; renderListings(); }
+function filterListings(q) { searchQ = q; renderListings(); }
+
+// ── MODAL ──
+function openModal(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+
+  document.getElementById('modalImg').querySelector('button').outerHTML; // keep close btn
+  document.getElementById('modalImg').innerHTML = `<button class="modal-close" onclick="closeModalDirect()">✕</button><span style="font-size:80px;">${l.emoji}</span>`;
+  document.getElementById('modalTitle').textContent = l.title;
+  document.getElementById('modalPrice').textContent = l.price;
+  document.getElementById('modalDesc').textContent = l.desc;
+  document.getElementById('sellerAvatar').textContent = l.seller[0];
+  document.getElementById('sellerName').textContent = l.seller;
+  document.getElementById('sellerRating').innerHTML = `⭐ ${l.rating} · Verified Student`;
+
+  document.getElementById('modalBadge').innerHTML = `<span class="listing-badge ${l.type === 'rent' ? 'rent' : l.type === 'service' ? 'service' : ''}" style="position:static;font-size:11px;">${l.type === 'sell' ? 'For Sale' : l.type === 'rent' ? 'For Rent' : 'Service'}</span>`;
+
+  document.getElementById('modalTags').innerHTML = l.tags.map(t => `<span class="tag">${t}</span>`).join('') + (l.delivery.length ? l.delivery.map(d => `<span class="tag">${d === 'F2F' ? '🤝 F2F' : '📦 Locker Drop'}</span>`).join('') : '');
+
+  let actions = '';
+  if (l.type === 'service') {
+    actions = `<button class="btn btn-primary" onclick="showToast('📅 Booking flow coming soon!')">Book a Slot</button><button class="btn btn-outline" onclick="toggleChat()">💬 Chat</button>`;
+  } else {
+    actions = `<button class="btn btn-primary" onclick="showToast('🎉 Deal initiated! Meet to exchange cash.')">Buy Now</button><button class="btn btn-outline" onclick="toggleChat()">💬 Chat & Negotiate</button>`;
+  }
+  document.getElementById('modalActions').innerHTML = actions;
+
+  document.getElementById('chatPanel').classList.remove('open');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function toggleChat() {
+  document.getElementById('chatPanel').classList.toggle('open');
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML += `<div class="chat-msg me">${msg}</div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    msgs.innerHTML += `<div class="chat-msg them">Got it! Let's connect and finalize. 😊</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000);
+}
+
+// ── AUTH ──
+let loggedIn = false;
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  if (!email.includes('@') || !email.includes('.')) {
+    showToast('⚠️ Please enter a valid college email'); return;
+  }
+  loggedIn = true;
+  document.getElementById('navAuth').style.display = 'none';
+  document.getElementById('navUser').style.display = 'flex';
+  document.getElementById('navTabs').style.display = 'flex';
+  showPage('home');
+  showToast('👋 Welcome back, Arjun!');
+}
+
+function doSignup() {
+  const email = document.getElementById('signupEmail').value;
+  if (!email.includes('@')) {
+    showToast('⚠️ Please enter your college email'); return;
+  }
+  if (!email.includes('college') && !email.includes('edu') && !email.includes('ac.in')) {
+    showToast('⚠️ Only college email addresses allowed'); return;
+  }
+  showToast('📧 Verification email sent! Check your inbox.');
+  setTimeout(() => {
+    loggedIn = true;
+    document.getElementById('navAuth').style.display = 'none';
+    document.getElementById('navUser').style.display = 'flex';
+    document.getElementById('navTabs').style.display = 'flex';
+    showPage('home');
+    showToast('🎉 Welcome to OnlyClans!');
+  }, 2000);
+}
+
+function doLogout() {
+  loggedIn = false;
+  document.getElementById('navAuth').style.display = 'flex';
+  document.getElementById('navUser').style.display = 'none';
+  document.getElementById('navTabs').style.display = 'none';
+  showPage('login');
+  showToast('👋 Logged out. See you soon!');
+}
+
+// ── PAGES ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (id === 'home') renderListings();
+}
+
+function setActiveTab(el) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setActiveTabById(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+// ── SELL ──
+function setSellMode(el, mode) {
+  document.querySelectorAll('.sell-mode-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('formManual').style.display = mode === 'manual' ? 'block' : 'none';
+  document.getElementById('formAI').style.display = mode === 'ai' ? 'block' : 'none';
+  document.getElementById('formService').style.display = mode === 'service' ? 'block' : 'none';
+}
+
+function setDelivery(el) {
+  document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function runAIDemo() {
+  const loading = document.getElementById('aiLoading');
+  const preview = document.getElementById('aiItemsPreview');
+  loading.style.display = 'block';
+  preview.classList.remove('visible');
+  setTimeout(() => {
+    loading.style.display = 'none';
+    preview.classList.add('visible');
+    showToast('🤖 AI detected 3 items — review below!');
+  }, 2200);
+}
+
+// ── TOAST ──
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── INIT ──
+renderListings();
+</script>
+</body>
+</html>
